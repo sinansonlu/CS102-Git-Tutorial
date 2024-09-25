@@ -1,3 +1,4 @@
+package denemeAA;
 // This class is used for encrypting or decrypting strings using character mapping
 public class Cipher   
 {
@@ -15,7 +16,8 @@ public class Cipher
         // for all chars in the input string
         for (int i = 0; i < inputString.length(); i++)   
         {
-
+            // append the encrypted version of the char to the output string
+            outputString += replaceChar(inputString.charAt(i),true);
         }
 
         return outputString;
@@ -26,8 +28,13 @@ public class Cipher
         // output string will be collected in this variable, one char at a time
         String outputString = "";
         
-        replaceChar('a',true);
-        
+        // for all chars in the input string
+        for (int v = 0; v < inputString.length(); v++) 
+        {
+            // append the encrypted version of the char to the output string
+            outputString += replaceChar(inputString.charAt(v), false);
+        }
+
         return outputString;
     }
 
@@ -42,7 +49,7 @@ public class Cipher
             for (int i = 0; i < ORIGINAL_ALPHABET.length(); i++)   
             {
                 if(ORIGINAL_ALPHABET.charAt(i) == inputChar) {
-
+                    return CIPHER_ALPHABET.charAt(i);
                 }
             }
         }
@@ -58,4 +65,4 @@ public class Cipher
         // if we did not find it in the alphabet, then return the original char
         return inputChar;
     }
-}   
+}  
