@@ -13,10 +13,9 @@ public class Cipher
         String outputString = "";
         
         // for all chars in the input string
-        for (int i = 0; i < inputString.length(); i++)   
-        {
-
-        }
+        for (int i = 0; i < inputString.length(); i++) { 
+        outputString.append(replaceChar(inputString.charAt(i), true));
+    }
 
         return outputString;
     }
@@ -24,11 +23,13 @@ public class Cipher
     public String decrypt(String inputString) {
         
         // output string will be collected in this variable, one char at a time
-        String outputString = "";
+        String outputString = ""; 
+        for (int i = 0; i < inputString.length(); i++) { 
+        outputString.append(replaceChar(inputString.charAt(i), false));
+    }
         
-        replaceChar('a',true);
         
-        return outputString;
+        return outputString.toString();
     }
 
     // replaces the given input char based on the given isEncrypt variable
@@ -42,20 +43,21 @@ public class Cipher
             for (int i = 0; i < ORIGINAL_ALPHABET.length(); i++)   
             {
                 if(ORIGINAL_ALPHABET.charAt(i) == inputChar) {
-
+                        if (ORIGINAL_ALPHABET.charAt(i) == lowerChar) {
+                            char encryptedChar = CIPHER_ALPHABET.charAt(i);
+                            return isUpperCase ? Character.toUpperCase(encryptedChar) : encryptedChar;
                 }
             }
         }
         else {
             for (int i = 0; i < CIPHER_ALPHABET.length(); i++)   
             {
-                if(CIPHER_ALPHABET.charAt(i) == inputChar) {
-                    return ORIGINAL_ALPHABET.charAt(i);
-                }
+                if (CIPHER_ALPHABET.charAt(i) == lowerChar) {
+                    char decryptedChar = ORIGINAL_ALPHABET.charAt(i);
+                    return isUpperCase ? Character.toUpperCase(decryptedChar) : decryptedChar;
             }
         }
-        
+    }    
         // if we did not find it in the alphabet, then return the original char
         return inputChar;
-    }
 }   
