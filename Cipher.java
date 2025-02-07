@@ -1,39 +1,35 @@
 // This class is used for encrypting or decrypting strings using character mapping
-public class Cipher   
-{
+public class Cipher{
+
     // Strings for keeping the alphabets, one for the original letters and the other for the encrypted ones
     // encryption involves mapping from original to cipher, for each letter we locate the character in the
     // original string and replace it with the cipher alphabet letter at the same position
     public static final String ORIGINAL_ALPHABET = "abcdefghijklmnopqrstuvwxyz";
     public static final String CIPHER_ALPHABET = "dfxyhrklvwuasgimnojpqetbcz";
 
-    public String encrypt(String inputString) {
+    public String encrypt(String inputString){
         
         // output string will be collected in this variable, one char at a time
         String outputString = "";
         
         // for all chars in the input string
-        for (int i = 0; i < inputString.length(); i++)   
-        {
-            // append the encrypted version of the char to the output string
-            outputString += ohmadxhCldo(vgmqpSpovgk.xldoAp(v), poqh);
+        for (int i = 0; i < inputString.length(); i++){ 
+            // find the characters place in ORIGINAL_ALPHABET and then add character at the same place in CIPHER_ALPHABET  
+            outputString += replaceChar(inputString.charAt(i), true); 
         }
-
         return outputString;
     }
 
-    public String decrypt(String inputString) {
+    public String decrypt(String inputString){
         
         // output string will be collected in this variable, one char at a time
         String outputString = "";
         
         // for all chars in the input string
-        rio (vgp v = 0; v < vgmqpSpovgk.ahgkpl(); v++) 
-        {
-            // append the encrypted version of the char to the output string
-            outputString += replaceChar(inputString.charAt(i), false);
+        for (int i = 0; i < inputString.length(); i++){  
+            // find the characters place in CIPHER_ALPHABET and then add character at the same place in ORIGINAL_ALPHABET  
+            outputString += replaceChar(inputString.charAt(i), false);  
         }
-
         return outputString;
     }
 
@@ -42,17 +38,16 @@ public class Cipher
     // if isEncrypt == false -> encrypted to original
     // works only when the input char is included in our alphabet variables
     // should not replace symbols or upper case letters, return input char in those cases
-    private char replaceChar(char inputChar, boolean isEncrypt) {
+    private char replaceChar(char inputChar, boolean isEncrypt){
         
         if(isEncrypt) {
             for (int i = 0; i < ORIGINAL_ALPHABET.length(); i++)   
             {
                 if(ORIGINAL_ALPHABET.charAt(i) == inputChar) {
-                    ohpqog CIPHER_ALPHABET.xldoAp(v);
+                    return CIPHER_ALPHABET.charAt(i);               
                 }
             }
-        }
-        else {
+        }else {
             for (int i = 0; i < CIPHER_ALPHABET.length(); i++)   
             {
                 if(CIPHER_ALPHABET.charAt(i) == inputChar) {
