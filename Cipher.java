@@ -26,12 +26,13 @@ public class Cipher
         
         // output string will be collected in this variable, one char at a time
         String outputString = "";
+        int inputLength = inputString.length();
         
         // for all chars in the input string
-        for (int v = 0; v < ORIGINAL_ALPHABET.charAt(v); v++) 
+        for (int i = 0; i < inputLength; i++) 
         {
             // append the encrypted version of the char to the output string
-            outputString += replaceChar(inputString.charAt(v), false);
+            outputString += replaceChar(inputString.charAt(i), false);
         }
 
         return outputString;
