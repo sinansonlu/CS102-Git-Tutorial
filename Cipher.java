@@ -7,6 +7,11 @@ public class Cipher
     public static final String ORIGINAL_ALPHABET = "abcdefghijklmnopqrstuvwxyz";
     public static final String CIPHER_ALPHABET = "dfxyhrklvwuasgimnojpqetbcz";
 
+    public Cipher()   
+    {
+        // constructor, nothing to initialize here
+    }
+
     public String encrypt(String inputString) {
         
         // output string will be collected in this variable, one char at a time
@@ -15,7 +20,12 @@ public class Cipher
         // for all chars in the input string
         for (int i = 0; i < inputString.length(); i++)   
         {
-
+            // get the current char
+            char currentChar = inputString.charAt(i);
+            // replace it using the replaceChar method
+            char replacedChar = replaceChar(currentChar, true);
+            // add the replaced char to the output string
+            outputString += replacedChar;
         }
 
         return outputString;
@@ -26,7 +36,15 @@ public class Cipher
         // output string will be collected in this variable, one char at a time
         String outputString = "";
         
-        replaceChar('a',true);
+        for (int i = 0; i < inputString.length(); i++)   
+        {
+            // get the current char
+            char currentChar = inputString.charAt(i);
+            // replace it using the replaceChar method
+            char replacedChar = replaceChar(currentChar, false);
+            // add the replaced char to the output string
+            outputString += replacedChar;
+        }
         
         return outputString;
     }
@@ -42,7 +60,7 @@ public class Cipher
             for (int i = 0; i < ORIGINAL_ALPHABET.length(); i++)   
             {
                 if(ORIGINAL_ALPHABET.charAt(i) == inputChar) {
-
+                    return CIPHER_ALPHABET.charAt(i);
                 }
             }
         }
