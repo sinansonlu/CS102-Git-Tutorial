@@ -1,4 +1,3 @@
-// Cipher.java
 public class Cipher {
     public static final String ORIGINAL_ALPHABET = "abcdefghijklmnopqrstuvwxyz";
     public static final String CIPHER_ALPHABET = "dfxyhrklvwuasgimnojpqetbcz";
@@ -36,3 +35,4 @@ public class Cipher {
         return inputChar; 
     }
 }
+
