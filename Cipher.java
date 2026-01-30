@@ -15,7 +15,7 @@ public class Cipher
         // for all chars in the input string
         for (int i = 0; i < inputString.length(); i++)   
         {
-
+            outputString += replaceChar(inputString.charAt(i), true);
         }
 
         return outputString;
@@ -25,6 +25,11 @@ public class Cipher
         
         // output string will be collected in this variable, one char at a time
         String outputString = "";
+
+        for (int i = 0; i < inputString.length(); i++) 
+        {
+            outputString += replaceChar(inputString.charAt(i), false);
+        }
         
         replaceChar('a',true);
         
@@ -58,4 +63,5 @@ public class Cipher
         // if we did not find it in the alphabet, then return the original char
         return inputChar;
     }
+
 }   
