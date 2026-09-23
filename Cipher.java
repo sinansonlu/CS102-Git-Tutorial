@@ -14,7 +14,8 @@ public class Cipher
         
         // for all chars in the input string
         for (int i = 0; i < inputString.length(); i++)   
-        {
+        {char c = inputString.charAt(i);
+            outputString += replaceChar(c,true);
 
         }
 
@@ -22,13 +23,15 @@ public class Cipher
     }
 
     public String decrypt(String inputString) {
-        
-        // output string will be collected in this variable, one char at a time
-        String outputString = "";
-        
-        replaceChar('a',true);
-        
-        return outputString;
+
+    // output string will be collected in this variable, one char at a time
+    String outputString = "";
+    for (int i = 0; i < inputString.length(); i++)
+    {
+    char a=inputString.charAt(i);
+    outputString += replaceChar(a,false);
+    }
+    return outputString;
     }
 
     // replaces the given input char based on the given isEncrypt variable
@@ -42,6 +45,7 @@ public class Cipher
             for (int i = 0; i < ORIGINAL_ALPHABET.length(); i++)   
             {
                 if(ORIGINAL_ALPHABET.charAt(i) == inputChar) {
+                    return CIPHER_ALPHABET.charAt(i);
 
                 }
             }
@@ -59,3 +63,7 @@ public class Cipher
         return inputChar;
     }
 }   
+
+
+
+
